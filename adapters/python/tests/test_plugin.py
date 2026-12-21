@@ -224,3 +224,16 @@ def test_plugin_accepts_client_alone_or_connection_args():
 def _ok():
     from conftest import OK_STATE
     return dict(OK_STATE)
+
+
+async def test_plugin_supports_async_context_manager():
+    """Test that RegulusPlugin can be used as an async context manager."""
+    async with RegulusPlugin(base_url="http://x") as plugin:
+        assert isinstance(plugin, RegulusPlugin)
+        assert plugin.client is not None
+    
+    # Verify it works with client as well
+    c = RegulusClient("http://x", transport=httpx.MockTransport(lambda _: httpx.Response(200)))
+    async with RegulusPlugin(client=c) as plugin:
+        assert plugin.client is c
+

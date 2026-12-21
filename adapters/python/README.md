@@ -32,6 +32,20 @@ shape as the Java plugins. A `halt` (the kill switch) also ends the invocation.
 cannot read, every check is a block with code `control_plane_unreachable`. If an audit event
 cannot be written, the plugin raises `RegulusUnavailableError` and the run stops.
 
+
+## Async Context Manager Support
+
+`RegulusPlugin` supports Python's async context manager protocol, allowing you to use `async with`:
+
+```python
+async with RegulusPlugin(base_url="http://localhost:8080", token="your-token") as plugin:
+    # Use the plugin
+    pass
+# Plugin is properly cleaned up
+```
+
+This is useful for ensuring proper resource cleanup and following Python async best practices.
+
 ## Quickstart (offline, no API keys)
 
 From the repository root:

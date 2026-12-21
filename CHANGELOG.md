@@ -7,6 +7,7 @@ API may change between minor versions.
 ## [Unreleased]
 
 ### Added
+- Python adapter: `RegulusPlugin` now supports async context manager protocol (`async with`), allowing proper resource cleanup and following Python async best practices (#128).
 
 - Kill-switch scopes are validated client-side before any request is sent: `global` or `app:`/`tenant:`/`agent:` with a non-blank name, with a `ValueError` naming the accepted forms instead of a confusing 404/400 from the server (#187).
 - Model inventory: `AutoxgbInventoryReader` reads an autoxgb inventory record into a `ModelRegistryEntry` (#218).

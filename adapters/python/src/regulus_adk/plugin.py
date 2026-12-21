@@ -85,6 +85,15 @@ class RegulusPlugin(BasePlugin):
             else RegulusClient(base_url, token=token, timeout=timeout)
         )
 
+    async def __aenter__(self) -> "RegulusPlugin":
+        """Async context manager entry."""
+        return self
+
+    async def __aexit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        """Async context manager exit."""
+        pass
+
+
     # ── run and agent ────────────────────────────────────────────────────────
 
     async def before_run_callback(self, *, invocation_context: InvocationContext) -> types.Content | None:
